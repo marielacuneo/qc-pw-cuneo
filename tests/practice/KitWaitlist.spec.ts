@@ -69,6 +69,11 @@ test.describe(
   "Kit Workshop - Waitlist",
   { tag: ["@waitlist", "@practice"] },
   () => {
+    test.skip(
+      !!process.env.CI,
+      "kit.com no muestra el formulario a los servidores de GitHub Actions",
+    );
+
     for (const scenario of loadWaitlistScenarios()) {
       test(
         `envía la solicitud de inscripción (${scenario.scenario})`,
