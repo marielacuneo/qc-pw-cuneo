@@ -1,6 +1,6 @@
 import { expect, test } from "../fixtures/saucedemo.fixture";
 import { SauceCartPage } from "../../pages/saucedemo/SauceCartPage";
-import { SauceCheckoutCompletePage } from "../../pages/saucedemo/SauceCheckoutComplete";
+import { SauceCheckoutCompletePage } from "../../pages/saucedemo/SauceCheckoutCompletePage";
 import { SauceCheckoutInformationPage } from "../../pages/saucedemo/SauceCheckoutInformationPage";
 import { SauceCheckoutOverviewPage } from "../../pages/saucedemo/SauceCheckoutOverviewPage";
 import { SauceInventoryPage } from "../../pages/saucedemo/SauceInventoryPage";

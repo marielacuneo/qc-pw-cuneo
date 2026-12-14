@@ -2,7 +2,7 @@ import { Locator, Page } from "@playwright/test";
 
 export type SocialNetwork = "x" | "facebook" | "linkedin";
 
-export class SauceFooter {
+export class SauceFooterPage {
   private readonly page: Page;
   private readonly footer: Locator;
 

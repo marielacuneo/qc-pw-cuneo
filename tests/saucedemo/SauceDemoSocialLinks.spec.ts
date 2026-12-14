@@ -1,5 +1,5 @@
 import { expect, test } from "../fixtures/saucedemo.fixture";
-import { SauceFooter, SocialNetwork } from "../../pages/saucedemo/SauceFooter";
+import { SauceFooterPage, SocialNetwork } from "../../pages/saucedemo/SauceFooterPage";
 
 type SocialLinkCase = {
   network: SocialNetwork;
@@ -45,7 +45,7 @@ test.describe(
         page,
         authenticatedInventoryPage,
       }) => {
-        const footer = new SauceFooter(page);
+        const footer = new SauceFooterPage(page);
         const link = footer.getSocialLink(network);
 
         await test.step("Verifica que el enlace esté visible en el footer", async () => {

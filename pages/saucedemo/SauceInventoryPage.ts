@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SauceHeader } from "./SauceHeader";
+import { SauceHeaderPage } from "./SauceHeaderPage";
 
 export type ProductSortOption = "az" | "za" | "lohi" | "hilo";
 
@@ -10,7 +10,7 @@ export class SauceInventoryPage {
   private readonly productPrices: Locator;
   private readonly inventoryItems: Locator;
   private readonly sortSelect: Locator;
-  private readonly header: SauceHeader;
+  private readonly header: SauceHeaderPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -19,7 +19,7 @@ export class SauceInventoryPage {
     this.productPrices = page.locator('[data-test="inventory-item-price"]');
     this.inventoryItems = page.locator('[data-test="inventory-item"]');
     this.sortSelect = page.locator('[data-test="product-sort-container"]');
-    this.header = new SauceHeader(page);
+    this.header = new SauceHeaderPage(page);
   }
 
   async waitUntilLoaded(): Promise<void> {

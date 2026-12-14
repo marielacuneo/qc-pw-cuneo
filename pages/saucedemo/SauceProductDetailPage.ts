@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SauceHeader } from "./SauceHeader";
+import { SauceHeaderPage } from "./SauceHeaderPage";
 
 export class SauceProductDetailPage {
   private readonly page: Page;
@@ -11,7 +11,7 @@ export class SauceProductDetailPage {
   private readonly addToCartButton: Locator;
   private readonly removeFromCartButton: Locator;
   private readonly btnBackToProducts: Locator;
-  private readonly header: SauceHeader;
+  private readonly header: SauceHeaderPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -29,7 +29,7 @@ export class SauceProductDetailPage {
     this.productPrice = page.locator(".inventory_details_price");
     this.productImage = page.locator('[data-test$="-img"]');
     this.btnBackToProducts = page.locator('[data-test="back-to-products"]');
-    this.header = new SauceHeader(page);
+    this.header = new SauceHeaderPage(page);
   }
 
   async waitUntilLoaded(): Promise<void> {
