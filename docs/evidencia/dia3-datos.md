@@ -85,6 +85,16 @@ Total: 8 tests in 1 file
 | ¿La misma ejecución da el mismo resultado? | Sí. Dos corridas seguidas dieron 8 passed (4.0 s y 3.9 s). |
 | ¿El reporte muestra qué escenario falló y en qué paso? | Sí. El nombre del escenario va en el título del test y cada fase es un `test.step`. |
 
+## Ajuste posterior: espera del carrito
+
+Al revisar los asserts se detectó un posible punto de intermitencia en `completa el checkout`. Después de abrir el carrito, los nombres se leían enseguida con `allTextContents()`, que no espera a que la página cargue. Si el carrito tardaba en mostrarse, la lista podía llegar vacía y el test fallaba sin un error real.
+
+Se agregó `await cartPage.waitUntilLoaded()` antes de leer los nombres, igual que en los otros tests de carrito. No cambia lo que se valida, solo espera una condición visible de la interfaz. La suite SauceDemo sigue en 19 passed.
+
+| Archivo | Cambio |
+|---|---|
+| `tests/saucedemo/SauceDemoCheckoutTest.spec.ts` | Una línea: espera a que cargue el carrito antes de comparar los productos. |
+
 ## Captura del resumen (escenario 2)
 
 ![Checkout Overview – escenario 2](./dia3-resumen-escenario2.png)
