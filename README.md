@@ -76,6 +76,14 @@ npx playwright show-report <carpeta-descomprimida>
 
 El reporte muestra, para cada test, el nombre del escenario y el paso (`test.step`) en el que falló.
 
+## Flujo de ramas
+
+| Rama | Uso |
+|---|---|
+| `feature/...` | Trabajo de cada tarea |
+| `develop` | Integración (rama por defecto). Los Pull Requests apuntan acá. |
+| `main` | Solo producción |
+
 ## CI (GitHub Actions)
 
 `.github/workflows/playwright.yml` se ejecuta en cada push y Pull Request hacia `main` o `develop`:

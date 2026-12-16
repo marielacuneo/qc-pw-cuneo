@@ -50,12 +50,23 @@ Se generó `playwright-report/` correctamente.
 
 | Dato | Valor |
 |---|---|
-| Pull Request | [#2](https://github.com/marielacuneo/qc-pw-cuneo/pull/2) – `feature/trabajo-practico-final` → `main` |
+| Pull Request | [#2](https://github.com/marielacuneo/qc-pw-cuneo/pull/2) – `feature/trabajo-practico-final` → `develop` (base corregida, ver abajo) |
 | Run de Actions | [49811771185](https://github.com/marielacuneo/qc-pw-cuneo/actions/runs/49811771185) |
 | Commit | `b2ea748` |
 | Fecha | 16/12/2026 |
-| Resultado | ✅ Success: check *Playwright Tests / test (pull_request)* en 58 s, sin conflictos con `main` |
+| Resultado | ✅ Success: check *Playwright Tests / test (pull_request)* en 58 s, sin conflictos con la rama base |
 | Artefacto | `playwright-report` (220 KB, disponible hasta el 15/01/2027) |
+
+### Corrección: rama base del PR
+
+Por indicación de la docente, los Pull Requests apuntan a `develop` (integración) y `main` queda solo para producción:
+
+| Cambio | Antes | Después |
+|---|---|---|
+| Base del PR #2 | `main` (11 commits) | `develop` (8 commits, solo los del TP) |
+| Rama por defecto del repositorio | `main` | `develop` (Settings → General → Default branch) |
+
+El workflow ya se ejecutaba en Pull Requests hacia `main` y `develop`, así que no hubo que modificarlo.
 
 ### Cómo revisar el reporte
 
