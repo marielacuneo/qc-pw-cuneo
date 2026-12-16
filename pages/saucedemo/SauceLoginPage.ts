@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SauceHeader } from "./SauceHeader";
+import { SauceHeaderPage } from "./SauceHeaderPage";
 import { SauceInventoryPage } from "./SauceInventoryPage";
 
 export class SauceLoginPage {
@@ -8,7 +8,7 @@ export class SauceLoginPage {
   private readonly inputPassword: Locator;
   private readonly btnLogin: Locator;
   private readonly errorMsg: Locator;
-  private readonly header: SauceHeader;
+  private readonly header: SauceHeaderPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -16,7 +16,7 @@ export class SauceLoginPage {
     this.inputPassword = page.locator('[data-test="password"]');
     this.btnLogin = page.locator('[data-test="login-button"]');
     this.errorMsg = page.locator('[data-test="error"]');
-    this.header = new SauceHeader(page);
+    this.header = new SauceHeaderPage(page);
   }
 
   async goto() {

@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SauceHeader } from "./SauceHeader";
+import { SauceHeaderPage } from "./SauceHeaderPage";
 
 export class SauceCheckoutCompletePage {
   private readonly titleLocator: Locator;
@@ -8,7 +8,7 @@ export class SauceCheckoutCompletePage {
   private readonly ponyExpressImage: Locator;
   private readonly completeHeader: Locator;
   private readonly completeText: Locator;
-  private readonly header: SauceHeader;
+  private readonly header: SauceHeaderPage;
 
   constructor(page: Page) {
     this.titleLocator = page.locator('[data-test="title"]');
@@ -19,7 +19,7 @@ export class SauceCheckoutCompletePage {
     this.ponyExpressImage = page.locator('[data-test="pony-express"]');
     this.completeHeader = page.locator('[data-test="complete-header"]');
     this.completeText = page.locator('[data-test="complete-text"]');
-    this.header = new SauceHeader(page);
+    this.header = new SauceHeaderPage(page);
   }
 
   async backToHome(): Promise<void> {

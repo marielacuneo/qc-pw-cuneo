@@ -2,7 +2,7 @@ import { expect, test } from "../fixtures/saucedemo.fixture";
 import { loadSauceDemoLoginScenarios } from "../../utils/saucedemo/loginScenarioProvider";
 
 test.describe(
-  "SauceDemo - Fixture de login",
+  "SauceDemo - Login",
   { tag: ["@saucedemo", "@auth"] },
   () => {
     for (const scenario of loadSauceDemoLoginScenarios()) {

@@ -1,6 +1,6 @@
 import { expect, test } from "../fixtures/saucedemo.fixture";
 import { SauceCartPage } from "../../pages/saucedemo/SauceCartPage";
-import { SauceCheckoutCompletePage } from "../../pages/saucedemo/SauceCheckoutComplete";
+import { SauceCheckoutCompletePage } from "../../pages/saucedemo/SauceCheckoutCompletePage";
 import { SauceCheckoutInformationPage } from "../../pages/saucedemo/SauceCheckoutInformationPage";
 import { SauceCheckoutOverviewPage } from "../../pages/saucedemo/SauceCheckoutOverviewPage";
 import { SauceInventoryPage } from "../../pages/saucedemo/SauceInventoryPage";
@@ -139,6 +139,7 @@ test.describe(
               await inventoryPage.addProductToCart(product);
             }
             await inventoryPage.openCart();
+            await cartPage.waitUntilLoaded();
             expect(await cartPage.getItemNames()).toEqual(scenario.products);
           });
 

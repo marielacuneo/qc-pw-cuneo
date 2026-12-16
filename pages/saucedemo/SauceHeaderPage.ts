@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 
-export class SauceHeader {
+export class SauceHeaderPage {
   private readonly cartLink: Locator;
   private readonly cartBadge: Locator;
   private readonly menuButton: Locator;

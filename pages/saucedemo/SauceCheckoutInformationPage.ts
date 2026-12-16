@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SauceHeader } from "./SauceHeader";
+import { SauceHeaderPage } from "./SauceHeaderPage";
 
 export class SauceCheckoutInformationPage {
   private readonly btnContinue: Locator;
@@ -8,7 +8,7 @@ export class SauceCheckoutInformationPage {
   private readonly inputLastname: Locator;
   private readonly inputPostalCode: Locator;
   private readonly errorMessage: Locator;
-  private readonly header: SauceHeader;
+  private readonly header: SauceHeaderPage;
 
   constructor(page: Page) {
     this.btnContinue = page.locator('[data-test="continue"]');
@@ -17,7 +17,7 @@ export class SauceCheckoutInformationPage {
     this.inputLastname = page.locator('[data-test="lastName"]');
     this.inputPostalCode = page.locator('[data-test="postalCode"]');
     this.errorMessage = page.locator('[data-test="error"]');
-    this.header = new SauceHeader(page);
+    this.header = new SauceHeaderPage(page);
   }
 
   async continue(): Promise<void> {
